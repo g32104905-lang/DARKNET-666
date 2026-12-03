@@ -738,5 +738,31 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
+  <script>
+async function firebaseOwnerLogin() {
+  const fb = window.darknetFirebase;
+
+  const email = document.getElementById("ownerEmail").value.trim();
+  const password = document.getElementById("ownerFirebasePassword").value;
+  const status = document.getElementById("ownerAuthStatus");
+
+  if (!fb) {
+    status.textContent = "Firebase متصل نیست";
+    return;
+  }
+
+  try {
+    await fb.signInWithEmailAndPassword(
+      fb.auth,
+      email,
+      password
+    );
+
+    status.textContent = "ورود موفقیت‌آمیز بود";
+  } catch (error) {
+    status.textContent = "ایمیل یا رمز اشتباه است";
+  }
+}
+</script>
 </body>
 </html>
