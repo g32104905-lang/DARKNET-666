@@ -1,614 +1,522 @@
-
 <!DOCTYPE html>
 <html lang="fa">
 <head>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#080808">
-<meta name="mobile-web-app-capable" content="yes">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DARKNET 666</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#050807;color:#eaffef;font-family:Arial;direction:rtl}
-header{background:#0b1710;padding:24px;text-align:center;border-bottom:1px solid #00e65c}
-.logo{font-size:29px;font-weight:bold;color:#00ff70;text-shadow:0 0 15px #00ff70}
-.sub{color:#8eaa99;font-size:12px}
-.container{padding:16px}
-.card{background:#0c1710;border:1px solid #174b2d;border-radius:13px;padding:15px;margin-bottom:14px}
-h3{color:#00ff70;margin-top:0}
-.menu{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.item{background:#0c1710;border:1px solid #176536;padding:20px 8px;text-align:center;border-radius:12px;cursor:pointer}
-.item b{display:block;font-size:23px;margin-bottom:8px}
-.page{display:none;margin-top:18px}
-button{border:0;border-radius:8px;background:#00d95b;padding:11px 15px;font-weight:bold;cursor:pointer;color:#001a09;margin:4px 0}
-.delete{background:#a62b35;color:white}
-.back{background:#263b2d;color:white}
-input,textarea{width:100%;padding:12px;background:#030806;color:white;border:1px solid #286440;border-radius:8px;margin:7px 0;font-family:Arial}
-textarea{min-height:75px}
-.itemrow{background:#101f15;padding:12px;border-radius:9px;margin:9px 0;border:1px solid #234a30}
-.small{font-size:11px;color:#87a48f}
-.badge{color:#00ff70}
-.hidden{display:none}
-footer{text-align:center;color:#567462;padding:25px;font-size:11px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.json">
+  <title>DARKNET 666</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#050807;color:#eaffef;font-family:Arial,sans-serif;direction:rtl}
+    header{background:#0b1710;padding:24px;text-align:center;border-bottom:1px solid #00e65c}
+    .logo{font-size:29px;font-weight:bold;color:#00ff70;text-shadow:0 0 15px #00ff70}
+    .sub{color:#8eaa99;font-size:12px}
+    .container{padding:16px}
+    .card{background:#0c1710;border:1px solid #174b2d;border-radius:13px;padding:15px;margin-bottom:14px}
+    h3{color:#00ff70;margin-top:0}
+    .menu{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+    .item{background:#0c1710;border:1px solid #176536;padding:20px 8px;text-align:center;border-radius:12px;cursor:pointer}
+    .item b{display:block;font-size:23px;margin-bottom:8px}
+    .page{display:none;margin-top:18px}
+    button{border:0;border-radius:8px;background:#00d95b;padding:11px 15px;font-weight:bold;cursor:pointer;color:#001a09;margin:4px 0}
+    .delete{background:#a62b35;color:white}
+    .back{background:#263b2d;color:white}
+    input,textarea{width:100%;padding:12px;background:#030806;color:white;border:1px solid #286440;border-radius:8px;margin:7px 0;font-family:Arial}
+    textarea{min-height:75px}
+    .itemrow{background:#101f15;padding:12px;border-radius:9px;margin:9px 0;border:1px solid #234a30}
+    .small{font-size:11px;color:#87a48f}
+    .badge{color:#00ff70}
+    footer{text-align:center;color:#567462;padding:25px;font-size:11px}
+    #firebase-status{background:#111;color:#00ff88;padding:12px;margin:10px;border:1px solid #00ff88;border-radius:8px;text-align:center}
+  </style>
 </head>
 <body>
-
 <header>
-<div class="logo">DARKNET 666</div>
-<p class="sub">CYBER SECURITY • OWNER CONTROL SYSTEM</p>
-<span class="badge">● SYSTEM ACTIVE</span>
+  <div class="logo">DARKNET 666</div>
+  <p class="sub">CYBER SECURITY • OWNER CONTROL SYSTEM</p>
+  <span class="badge">● SYSTEM ACTIVE</span>
 </header>
 
 <div class="container">
+  <div class="card">
+    <h3>خوش آمدید به DARKNET 666</h3>
+    <p>پلتفرم اختصاصی آموزش و امنیت سایبری</p>
+    <span class="badge">نسخه 2.0</span>
+  </div>
 
-<div class="card">
-<h3>خوش آمدید به DARKNET 666</h3>
-<p>پلتفرم اختصاصی آموزش و امنیت سایبری</p>
-<span class="badge">نسخه 2.0</span>
-</div>
+  <div id="home">
+    <h3>MAIN MENU</h3>
+    <div class="menu">
+      <div class="item" onclick="openPage('learn')"><b>📚</b>آموزش امنیت</div>
+      <div class="item" onclick="openPage('tools')"><b>🛡️</b>ابزار امنیتی</div>
+      <div class="item" onclick="openPage('chat')"><b>💬</b>چت عمومی</div>
+      <div class="item" onclick="openPage('private')"><b>🔐</b>چت خصوصی</div>
+      <div class="item" onclick="openPage('search')"><b>🔎</b>جستجو</div>
+      <div class="item" onclick="openPage('ownerLogin')"><b>👑</b>پنل مالک</div>
+    </div>
+  </div>
 
-<div id="home">
-<h3>MAIN MENU</h3>
-<div class="menu">
-<div class="item" onclick="openPage('learn')"><b>📚</b>آموزش امنیت</div>
-<div class="item" onclick="openPage('tools')"><b>🛡️</b>ابزار امنیتی</div>
-<div class="item" onclick="openPage('chat')">
-  <b>💬</b> چت عمومی
-</div>
-<div class="item" onclick="openPage('private')"><b>🔐</b>چت خصوصی</div>
-<div class="item" onclick="openPage('search')"><b>🔎</b>جستجو</div>
-<div class="item" onclick="openPage('ownerLogin')"><b>👑</b>پنل مالک</div>
-</div>
-</div>
+  <div class="page" id="learn">
+    <div class="card">
+      <h3>آموزش امنیت سایبری</h3>
+      <div id="learnList"></div>
+      <button class="back" onclick="goHome()">بازگشت</button>
+    </div>
+  </div>
 
-<div class="page" id="learn">
-<div class="card">
-<h3>آموزش امنیت سایبری</h3>
-<div id="learnList"></div>
-<button class="back" onclick="goHome()">بازگشت</button>
-</div>
-</div>
+  <div class="page" id="tools">
+    <div class="card">
+      <h3>ابزارهای امنیتی</h3>
+      <div id="toolList"></div>
+      <button class="back" onclick="goHome()">بازگشت</button>
+    </div>
+  </div>
 
-<div class="page" id="tools">
-<div class="card">
-<h3>ابزارهای امنیتی</h3>
-<div id="toolList"></div>
-<button class="back" onclick="goHome()">بازگشت</button>
-</div>
-</div>
+  <div class="page" id="chat">
+    <div class="card">
+      <h3>PUBLIC CHAT</h3>
+      <div id="messages"></div>
+      <input id="chatName" placeholder="نام کاربری">
+      <input id="chatText" placeholder="پیام خود را بنویسید">
+      <button onclick="sendChat()">ارسال</button>
+      <button class="back" onclick="goHome()">بازگشت</button>
+    </div>
+  </div>
 
-<div class="page" id="chat">
-<div class="card">
-<h3>PUBLIC CHAT</h3>
-<div id="messages"></div>
-<input id="chatName" placeholder="نام کاربری">
-<input id="chatText" placeholder="پیام خود را بنویسید">
-<button onclick="sendChat()">ارسال</button>
-<button class="back" onclick="goHome()">بازگشت</button>
-</div>
-</div>
+  <div class="page" id="private">
+    <div class="card">
+      <h3>PRIVATE CHAT</h3>
+      <p>چت خصوصی در نسخه آنلاین بعدی فعال می‌شود.</p>
+      <input placeholder="نام گیرنده">
+      <textarea placeholder="پیام خصوصی"></textarea>
+      <button onclick="alert('برای ارسال واقعی نیاز به اتصال سرور داریم')">ارسال آزمایشی</button>
+      <button class="back" onclick="goHome()">بازگشت</button>
+    </div>
+  </div>
 
-<div class="page" id="private">
-<div class="card">
-<h3>PRIVATE CHAT</h3>
-<p>چت خصوصی در نسخه آنلاین بعدی فعال می‌شود.</p>
-<input placeholder="نام گیرنده">
-<textarea placeholder="پیام خصوصی"></textarea>
-<button onclick="alert('برای ارسال واقعی نیاز به اتصال سرور داریم')">ارسال آزمایشی</button>
-<button class="back" onclick="goHome()">بازگشت</button>
-</div>
-</div>
+  <div class="page" id="search">
+    <div class="card">
+      <h3>جستجوی مطالب</h3>
+      <input id="searchText" placeholder="نام مطلب یا ابزار">
+      <button onclick="doSearch()">جستجو</button>
+      <div id="searchResult"></div>
+      <button class="back" onclick="goHome()">بازگشت</button>
+    </div>
+  </div>
 
-<div class="page" id="search">
-<div class="card">
-<h3>جستجوی مطالب</h3>
-<input id="searchText" placeholder="نام مطلب یا ابزار">
-<button onclick="doSearch()">جستجو</button>
-<div id="searchResult"></div>
-<button class="back" onclick="goHome()">بازگشت</button>
-</div>
-</div>
+  <div class="page" id="ownerLogin">
+    <div class="card">
+      <h3>🔐 ورود مالک با Firebase</h3>
+      <input id="ownerEmail" type="email" placeholder="ایمیل مالک را وارد کنید" autocomplete="username">
+      <input id="ownerFirebasePassword" type="password" placeholder="رمز عبور مالک را وارد کنید" autocomplete="current-password">
+      <button onclick="firebaseOwnerLogin()">ورود امن مالک</button>
+      <p id="ownerAuthStatus" aria-live="polite"></p>
+      <p class="small">ورود با حساب ثبت‌شده در Firebase Authentication انجام می‌شود.</p>
+      <button class="back" onclick="goHome()">بازگشت</button>
+    </div>
+  </div>
 
-<div class="page" id="ownerLogin">
-<div class="card">
-<h3>🔐 ورود مالک با Firebase</h3>
+  <div class="page" id="ownerPanel">
+    <div class="card">
+      <h3>👑 OWNER CONTROL PANEL</h3>
+      <hr>
+      <p class="badge">ACCESS LEVEL: OWNER</p>
 
-<input
-  id="ownerEmail"
-  type="email"
-  placeholder="ایمیل مالک را وارد کنید"
-  autocomplete="username">
+      <h3>مدیریت آموزش‌ها</h3>
+      <input id="newLearn" placeholder="عنوان آموزش جدید">
+      <button onclick="addItem('learn')">افزودن آموزش</button>
 
-<input
-  id="ownerFirebasePassword"
-  type="password"
-  placeholder="رمز عبور مالک را وارد کنید"
-  autocomplete="current-password">
-<button onclick="firebaseOwnerLogin()">
-ورود امن مالک
-</button>
+      <h3>مدیریت ابزارها</h3>
+      <input id="newTool" placeholder="نام ابزار جدید">
+      <button onclick="addItem('tools')">افزودن ابزار</button>
 
-<p id="ownerAuthStatus"></p>
+      <h3>حذف و مدیریت موارد</h3>
+      <p class="small">برای حذف هر مورد، دکمه حذف کنار آن را بزن.</p>
+      <div id="manageList"></div>
 
-<p class="small">این نسخه آزمایشی است؛ احراز هویت واقعی باید سمت سرور انجام شود.</p>
-<button class="back" onclick="goHome()">بازگشت</button>
-</div>
-</div>
+      <h3>👥 مدیریت کاربران</h3>
+      <input id="newUser" placeholder="نام کاربر جدید">
+      <button onclick="addUser()">افزودن کاربر</button>
+      <div id="userList"></div>
 
-<div class="page" id="ownerPanel">
-<div class="card">
-<h3>👑 OWNER CONTROL PANEL</h3>
-<hr>
+      <hr>
+      <h3>📢 مرکز اطلاعیه‌ها</h3>
+      <textarea id="announcementText" placeholder="متن اطلاعیه را بنویس"></textarea>
+      <button onclick="addAnnouncement()">انتشار اطلاعیه</button>
+      <div id="announcementList"></div>
 
-<p class="badge">ACCESS LEVEL: OWNER</p>
+      <hr>
+      <h3>💬 مدیریت پیام‌های چت</h3>
+      <div id="adminMessages"></div>
 
-<h3>مدیریت آموزش‌ها</h3>
-<input id="newLearn" placeholder="عنوان آموزش جدید">
-<button onclick="addItem('learn')">افزودن آموزش</button>
+      <hr>
+      <h3>👑 مدیریت مدیران</h3>
+      <input id="newAdmin" placeholder="نام مدیر جدید">
+      <button onclick="addAdmin()">افزودن مدیر</button>
+      <div id="adminList"></div>
 
-<h3>مدیریت ابزارها</h3>
-<input id="newTool" placeholder="نام ابزار جدید">
-<button onclick="addItem('tools')">افزودن ابزار</button>
-
-<h3>حذف و مدیریت موارد</h3>
-<p class="small">برای حذف هر مورد، دکمه حذف کنار آن را بزن.</p>
-<div id="manageList"></div>
-
-
-<h3>👥 مدیریت کاربران</h3>
-
-<input id="newUser" placeholder="نام کاربر جدید">
-<button onclick="addUser()">افزودن کاربر</button>
-<div id="userList"></div>
-
-<hr>
-
-<h3>📢 مرکز اطلاعیه‌ها</h3>
-
-<textarea id="announcementText"
-placeholder="متن اطلاعیه را بنویس"></textarea>
-<button onclick="addAnnouncement()">انتشار اطلاعیه</button>
-<div id="announcementList"></div>
-
-<hr>
-
-<h3>💬 مدیریت پیام‌های چت</h3>
-<div id="adminMessages"></div>
-
-<hr>
-
-<h3>👑 مدیریت مدیران</h3>
-
-<input id="newAdmin" placeholder="نام مدیر جدید">
-<button onclick="addAdmin()">افزودن مدیر</button>
-<div id="adminList"></div>
-<hr>
-<h3>🔐 مدیریت قفل برنامه</h3>
-
-<input
-  type="password"
-  id="sharedLockPassword"
-  placeholder="رمز مشترک جدید را وارد کن">
-
-<button onclick="saveLockPassword()">
-ذخیره رمز مشترک
-</button>
-
-<p class="small">انتخاب قسمت‌های قفل‌شده:</p>
-
-<label>
-<input type="checkbox" id="lockTools">
-قفل ابزارهای امنیتی
-</label>
-
-<label>
-<input type="checkbox" id="lockChat">
-قفل چت عمومی
-</label>
-
-<label>
-<input type="checkbox" id="lockPrivate">
-قفل چت خصوصی
-</label>
-
-<label>
-<input type="checkbox" id="lockSearch">
-قفل جستجو
-</label>
-
-<button onclick="saveLockSettings()">
-ذخیره تنظیمات قفل
-</button>
-<button class="delete" onclick="clearData()">حذف تمام مطالب افزوده‌شده</button>
-<br>
-<button class="back" onclick="logoutOwner()">خروج از پنل مالک</button>
-</div>
-</div>
-
+      <hr>
+      <h3>🔐 مدیریت قفل برنامه</h3>
+      <input type="password" id="sharedLockPassword" placeholder="رمز مشترک جدید را وارد کن">
+      <button onclick="saveLockPassword()">ذخیره رمز مشترک</button>
+      <p class="small">انتخاب قسمت‌های قفل‌شده:</p>
+      <label><input type="checkbox" id="lockTools"> قفل ابزارهای امنیتی</label>
+      <label><input type="checkbox" id="lockChat"> قفل چت عمومی</label>
+      <label><input type="checkbox" id="lockPrivate"> قفل چت خصوصی</label>
+      <label><input type="checkbox" id="lockSearch"> قفل جستجو</label>
+      <button onclick="saveLockSettings()">ذخیره تنظیمات قفل</button>
+      <button class="delete" onclick="clearData()">حذف تمام مطالب افزوده‌شده</button>
+      <br>
+      <button class="back" onclick="logoutOwner()">خروج از پنل مالک</button>
+    </div>
+  </div>
 </div>
 
 <footer>DARKNET 666 © 2026<br>OWNER: ADMINISTRATOR</footer>
+<div id="firebase-status">در حال بررسی اتصال Firebase...</div>
 
 <script>
+"use strict";
 
+const OWNER_UID = "gM704z0xjhh8KFypHB9jtFXkpyk1";
 
-let data={
-learn:[
-"آشنایی با امنیت شبکه",
-"رمزنگاری و حفاظت از رمز عبور",
-"امنیت وب‌سایت",
-"آزمایشگاه تست نفوذ قانونی"
-],
-tools:[
-"Password Strength Checker",
-"Security Checklist",
-"IP Information - آموزشی",
-"Website Security Guide"
-],
-messages:[]
+let data = {
+  learn: [
+    "آشنایی با امنیت شبکه",
+    "رمزنگاری و حفاظت از رمز عبور",
+    "امنیت وب‌سایت",
+    "آزمایشگاه تست نفوذ قانونی"
+  ],
+  tools: [
+    "Password Strength Checker",
+    "Security Checklist",
+    "IP Information - آموزشی",
+    "Website Security Guide"
+  ],
+  messages: [],
+  users: [],
+  announcements: [],
+  admins: []
 };
 
-function save(){
-localStorage.setItem("darknet666_data",JSON.stringify(data));
+function save() {
+  localStorage.setItem("darknet666_data", JSON.stringify(data));
 }
 
-try{
-let saved=JSON.parse(localStorage.getItem("darknet666_data"));
-if(saved && Array.isArray(saved.learn) &&
-Array.isArray(saved.tools) && Array.isArray(saved.messages)){
-data=saved;
-}
-}catch(e){}
-
-function checkLock(section){
-
-  if(!lockSettings[section]){
-    return true;
+try {
+  const saved = JSON.parse(localStorage.getItem("darknet666_data") || "null");
+  if (saved && Array.isArray(saved.learn) && Array.isArray(saved.tools) && Array.isArray(saved.messages)) {
+    data = {
+      ...data,
+      ...saved,
+      users: Array.isArray(saved.users) ? saved.users : [],
+      announcements: Array.isArray(saved.announcements) ? saved.announcements : [],
+      admins: Array.isArray(saved.admins) ? saved.admins : []
+    };
   }
+} catch (error) {
+  console.warn("خطا در خواندن اطلاعات محلی:", error);
+}
 
-  if(!lockSettings.password){
+let lockSettings = {};
+try {
+  lockSettings = JSON.parse(localStorage.getItem("darknet_lock_settings") || "{}");
+} catch (error) {
+  lockSettings = {};
+}
+
+function checkLock(section) {
+  if (!lockSettings[section]) return true;
+  if (!lockSettings.password) {
     alert("ابتدا مالک باید رمز مشترک تعیین کند");
     return false;
   }
-
   const entered = prompt("🔐 رمز ورود به این بخش:");
-
-  if(entered === lockSettings.password){
-    return true;
-  }
-
+  if (entered === lockSettings.password) return true;
   alert("رمز اشتباه است");
   return false;
 }
 
-function openPage(id){
+function openPage(id) {
   if (id === "ownerPanel") {
     const fb = window.darknetFirebase;
-
-    if (
-      !fb ||
-      !fb.auth.currentUser ||
-      fb.auth.currentUser.uid !== "gM704z0xjhh8KFypHB9jtFXkpyk1"
-    ) {
+    if (!fb || !fb.auth.currentUser || fb.auth.currentUser.uid !== OWNER_UID) {
       alert("دسترسی فقط برای مالک مجاز است");
       return;
     }
   }
-  
-  const lockMap = {
-    tools: "tools",
-    chat: "chat",
-    private: "private",
-    search: "search"
-  };
 
-  if(lockMap[id] && !checkLock(lockMap[id])){
-    return;
-  }
+  const lockMap = { tools: "tools", chat: "chat", private: "private", search: "search" };
+  if (lockMap[id] && !checkLock(lockMap[id])) return;
 
-  document.querySelectorAll(".page").forEach(p => {
-    p.style.display = "none";
-  });
-
+  document.querySelectorAll(".page").forEach(page => page.style.display = "none");
   document.getElementById("home").style.display = "none";
 
   const page = document.getElementById(id);
-
-  if(!page){
+  if (!page) {
     alert("صفحه پیدا نشد: " + id);
     return;
   }
-
   page.style.display = "block";
 
-  if(id === "ownerPanel"){
+  if (id === "ownerPanel") {
     document.getElementById("lockTools").checked = !!lockSettings.tools;
     document.getElementById("lockChat").checked = !!lockSettings.chat;
     document.getElementById("lockPrivate").checked = !!lockSettings.private;
     document.getElementById("lockSearch").checked = !!lockSettings.search;
   }
-
   render();
-  window.scrollTo(0,0);
+  window.scrollTo(0, 0);
 }
 
-function goHome(){
-document.querySelectorAll(".page").forEach(p=>p.style.display="none");
-document.getElementById("home").style.display="block";
-window.scrollTo(0,0);
+function goHome() {
+  document.querySelectorAll(".page").forEach(page => page.style.display = "none");
+  document.getElementById("home").style.display = "block";
+  window.scrollTo(0, 0);
 }
 
-function logoutOwner(){
-goHome();
-}
-
-function addItem(type){
-let input=document.getElementById(type==="learn"?"newLearn":"newTool");
-let value=input.value.trim();
-if(!value)return alert("عنوان را وارد کنید");
-data[type].push(value);
-input.value="";
-save();
-render();
-alert("مورد با موفقیت اضافه شد");
-}
-
-function removeItem(type,index){
-if(!confirm("این مورد حذف شود؟"))return;
-data[type].splice(index,1);
-save();
-render();
-}
-
-function clearData(){
-if(!confirm("تمام آموزش‌ها و ابزارها حذف شوند؟"))return;
-data.learn=[];
-data.tools=[];
-save();
-render();
-}
-
-function render(){
-document.getElementById("learnList").innerHTML=
-data.learn.map(x=>'<div class="itemrow"></div>').join("");
-document.querySelectorAll("#learnList .itemrow").forEach((el,i)=>{
-el.textContent=data.learn[i];
-});
-
-document.getElementById("toolList").innerHTML=
-data.tools.map(x=>'<div class="itemrow"></div>').join("");
-document.querySelectorAll("#toolList .itemrow").forEach((el,i)=>{
-el.textContent=data.tools[i];
-});
-
-let html="";
-["learn","tools"].forEach(type=>{
-data[type].forEach((value,i)=>{
-let row=document.createElement("div");
-row.className="itemrow";
-let title=document.createElement("span");
-title.textContent=(type==="learn"?"آموزش: ":"ابزار: ")+value;
-let btn=document.createElement("button");
-btn.className="delete";
-btn.textContent="حذف";
-btn.onclick=()=>removeItem(type,i);
-row.append(title,document.createElement("br"),btn);
-document.getElementById("manageList").appendChild(row);
-});
-});
-document.getElementById("manageList").innerHTML="";
-["learn","tools"].forEach(type=>{
-data[type].forEach((value,i)=>{
-let row=document.createElement("div");
-row.className="itemrow";
-row.textContent=(type==="learn"?"آموزش: ":"ابزار: ")+value+" ";
-let btn=document.createElement("button");
-btn.className="delete";
-btn.textContent="حذف";
-btn.onclick=()=>removeItem(type,i);
-row.appendChild(btn);
-document.getElementById("manageList").appendChild(row);
-});
-});
-renderMessages();
-renderAdvanced();
-}
-
-function sendChat(){
-let name=document.getElementById("chatName").value.trim();
-let msg=document.getElementById("chatText").value.trim();
-if(!name||!msg)return alert("نام و پیام را وارد کنید");
-data.messages.push({name,msg});
-save();
-document.getElementById("chatText").value="";
-renderMessages();
-}
-
-function renderMessages(){
-let box=document.getElementById("messages");
-box.innerHTML="";
-data.messages.forEach((m,i)=>{
-let row=document.createElement("div");
-row.className="itemrow";
-row.textContent=m.name+": "+m.msg;
-box.appendChild(row);
-});
-}
-
-function doSearch(){
-let q=document.getElementById("searchText").value.trim().toLowerCase();
-let results=[...data.learn,...data.tools].filter(x=>x.toLowerCase().includes(q));
-let box=document.getElementById("searchResult");
-box.textContent=results.length?results.join(" | "):"موردی پیدا نشد";
-}
-
-
-/* ADVANCED OWNER MANAGEMENT */
-
-data.users = data.users || [];
-data.announcements = data.announcements || [];
-data.admins = data.admins || [];
-
-function addUser(){
- const name=document.getElementById("newUser").value.trim();
- if(!name)return alert("نام کاربر را وارد کنید");
-
- if(data.users.some(u=>u.name===name))
- return alert("این کاربر وجود دارد");
-
- data.users.push({name:name,blocked:false});
- save();
- document.getElementById("newUser").value="";
- render();
-}
-
-function toggleUser(index){
- data.users[index].blocked=!data.users[index].blocked;
- save();
- render();
-}
-
-function deleteUser(index){
- if(!confirm("کاربر حذف شود؟"))return;
- data.users.splice(index,1);
- save();
- render();
-}
-
-function addAnnouncement(){
- const value=document.getElementById("announcementText").value.trim();
- if(!value)return alert("متن اطلاعیه خالی است");
-
- data.announcements.push(value);
- save();
- document.getElementById("announcementText").value="";
- render();
-}
-
-function deleteAnnouncement(index){
- data.announcements.splice(index,1);
- save();
- render();
-}
-
-function deleteChatMessage(index){
- if(!confirm("پیام حذف شود؟"))return;
- data.messages.splice(index,1);
- save();
- render();
-}
-
-function addAdmin(){
- const name=document.getElementById("newAdmin").value.trim();
- if(!name)return alert("نام مدیر را وارد کنید");
-
- if(data.admins.includes(name))
- return alert("این مدیر قبلاً ثبت شده");
-
- data.admins.push(name);
- save();
- document.getElementById("newAdmin").value="";
- render();
-}
-
-function deleteAdmin(index){
- data.admins.splice(index,1);
- save();
- render();
-}
-
-function renderAdvanced(){
- const users=document.getElementById("userList");
- const announcements=document.getElementById("announcementList");
- const messages=document.getElementById("adminMessages");
- const admins=document.getElementById("adminList");
-
- if(!users)return;
-
- users.innerHTML="";
- data.users.forEach((u,i)=>{
-  const row=document.createElement("div");
-  row.className="itemrow";
-  const label=document.createElement("p");
-  label.textContent=u.name+" | "+(u.blocked?"مسدود":"فعال");
-  const block=document.createElement("button");
-  block.textContent=u.blocked?"رفع مسدودی":"مسدود کردن";
-  block.onclick=()=>toggleUser(i);
-  const del=document.createElement("button");
-  del.className="delete";
-  del.textContent="حذف";
-  del.onclick=()=>deleteUser(i);
-  row.append(label,block,del);
-  users.appendChild(row);
- });
-
- announcements.innerHTML="";
- data.announcements.forEach((a,i)=>{
-  const row=document.createElement("div");
-  row.className="itemrow";
-  row.textContent=a+" ";
-  const del=document.createElement("button");
-  del.className="delete";
-  del.textContent="حذف";
-  del.onclick=()=>deleteAnnouncement(i);
-  row.appendChild(del);
-  announcements.appendChild(row);
- });
-
- messages.innerHTML="";
- data.messages.forEach((m,i)=>{
-  const row=document.createElement("div");
-  row.className="itemrow";
-  row.textContent=m.name+": "+m.msg+" ";
-  const del=document.createElement("button");
-  del.className="delete";
-  del.textContent="حذف پیام";
-  del.onclick=()=>deleteChatMessage(i);
-  row.appendChild(del);
-  messages.appendChild(row);
- });
-
- admins.innerHTML="";
- data.admins.forEach((a,i)=>{
-  const row=document.createElement("div");
-  row.className="itemrow";
-  row.textContent=a+" ";
-  const del=document.createElement("button");
-  del.className="delete";
-  del.textContent="حذف مدیر";
-  del.onclick=()=>deleteAdmin(i);
-  row.appendChild(del);
-  admins.appendChild(row);
- });
-}
-
-let lockSettings = JSON.parse(
-  localStorage.getItem("darknet_lock_settings") || "{}"
-);
-
-function saveLockPassword(){
-  const password = document.getElementById("sharedLockPassword").value.trim();
-
-  if(password.length < 4){
-    alert("رمز باید حداقل ۴ کاراکتر باشد");
-    return;
+async function logoutOwner() {
+  const fb = window.darknetFirebase;
+  if (fb) {
+    try {
+      await fb.signOut(fb.auth);
+    } catch (error) {
+      console.error("خطا در خروج:", error);
+    }
   }
+  goHome();
+}
 
+function addItem(type) {
+  const input = document.getElementById(type === "learn" ? "newLearn" : "newTool");
+  const value = input.value.trim();
+  if (!value) return alert("عنوان را وارد کنید");
+  data[type].push(value);
+  input.value = "";
+  save();
+  render();
+  alert("مورد با موفقیت اضافه شد");
+}
+
+function removeItem(type, index) {
+  if (!confirm("این مورد حذف شود؟")) return;
+  data[type].splice(index, 1);
+  save();
+  render();
+}
+
+function clearData() {
+  if (!confirm("تمام آموزش‌ها و ابزارها حذف شوند؟")) return;
+  data.learn = [];
+  data.tools = [];
+  save();
+  render();
+}
+
+function render() {
+  const learnList = document.getElementById("learnList");
+  const toolList = document.getElementById("toolList");
+  learnList.innerHTML = "";
+  toolList.innerHTML = "";
+
+  data.learn.forEach(value => {
+    const row = document.createElement("div");
+    row.className = "itemrow";
+    row.textContent = value;
+    learnList.appendChild(row);
+  });
+
+  data.tools.forEach(value => {
+    const row = document.createElement("div");
+    row.className = "itemrow";
+    row.textContent = value;
+    toolList.appendChild(row);
+  });
+
+  const manage = document.getElementById("manageList");
+  manage.innerHTML = "";
+  ["learn", "tools"].forEach(type => {
+    data[type].forEach((value, index) => {
+      const row = document.createElement("div");
+      row.className = "itemrow";
+      row.appendChild(document.createTextNode((type === "learn" ? "آموزش: " : "ابزار: ") + value + " "));
+      const button = document.createElement("button");
+      button.className = "delete";
+      button.textContent = "حذف";
+      button.onclick = () => removeItem(type, index);
+      row.appendChild(button);
+      manage.appendChild(row);
+    });
+  });
+  renderMessages();
+  renderAdvanced();
+}
+
+function sendChat() {
+  const name = document.getElementById("chatName").value.trim();
+  const msg = document.getElementById("chatText").value.trim();
+  if (!name || !msg) return alert("نام و پیام را وارد کنید");
+  data.messages.push({ name, msg });
+  save();
+  document.getElementById("chatText").value = "";
+  renderMessages();
+}
+
+function renderMessages() {
+  const box = document.getElementById("messages");
+  box.innerHTML = "";
+  data.messages.forEach(message => {
+    const row = document.createElement("div");
+    row.className = "itemrow";
+    row.textContent = message.name + ": " + message.msg;
+    box.appendChild(row);
+  });
+}
+
+function doSearch() {
+  const query = document.getElementById("searchText").value.trim().toLowerCase();
+  const results = [...data.learn, ...data.tools].filter(value => value.toLowerCase().includes(query));
+  document.getElementById("searchResult").textContent = results.length ? results.join(" | ") : "موردی پیدا نشد";
+}
+
+function addUser() {
+  const name = document.getElementById("newUser").value.trim();
+  if (!name) return alert("نام کاربر را وارد کنید");
+  if (data.users.some(user => user.name === name)) return alert("این کاربر وجود دارد");
+  data.users.push({ name, blocked: false });
+  save();
+  document.getElementById("newUser").value = "";
+  render();
+}
+
+function toggleUser(index) {
+  data.users[index].blocked = !data.users[index].blocked;
+  save();
+  render();
+}
+
+function deleteUser(index) {
+  if (!confirm("کاربر حذف شود؟")) return;
+  data.users.splice(index, 1);
+  save();
+  render();
+}
+
+function addAnnouncement() {
+  const value = document.getElementById("announcementText").value.trim();
+  if (!value) return alert("متن اطلاعیه خالی است");
+  data.announcements.push(value);
+  save();
+  document.getElementById("announcementText").value = "";
+  render();
+}
+
+function deleteAnnouncement(index) {
+  data.announcements.splice(index, 1);
+  save();
+  render();
+}
+
+function deleteChatMessage(index) {
+  if (!confirm("پیام حذف شود؟")) return;
+  data.messages.splice(index, 1);
+  save();
+  render();
+}
+
+function addAdmin() {
+  const name = document.getElementById("newAdmin").value.trim();
+  if (!name) return alert("نام مدیر را وارد کنید");
+  if (data.admins.includes(name)) return alert("این مدیر قبلاً ثبت شده");
+  data.admins.push(name);
+  save();
+  document.getElementById("newAdmin").value = "";
+  render();
+}
+
+function deleteAdmin(index) {
+  data.admins.splice(index, 1);
+  save();
+  render();
+}
+
+function renderAdvanced() {
+  const users = document.getElementById("userList");
+  const announcements = document.getElementById("announcementList");
+  const messages = document.getElementById("adminMessages");
+  const admins = document.getElementById("adminList");
+
+  users.innerHTML = "";
+  data.users.forEach((user, index) => {
+    const row = document.createElement("div");
+    row.className = "itemrow";
+    const label = document.createElement("p");
+    label.textContent = user.name + " | " + (user.blocked ? "مسدود" : "فعال");
+    const toggle = document.createElement("button");
+    toggle.textContent = user.blocked ? "رفع مسدودی" : "مسدود کردن";
+    toggle.onclick = () => toggleUser(index);
+    const remove = document.createElement("button");
+    remove.className = "delete";
+    remove.textContent = "حذف";
+    remove.onclick = () => deleteUser(index);
+    row.append(label, toggle, remove);
+    users.appendChild(row);
+  });
+
+  announcements.innerHTML = "";
+  data.announcements.forEach((announcement, index) => {
+    const row = document.createElement("div");
+    row.className = "itemrow";
+    row.appendChild(document.createTextNode(announcement + " "));
+    const remove = document.createElement("button");
+    remove.className = "delete";
+    remove.textContent = "حذف";
+    remove.onclick = () => deleteAnnouncement(index);
+    row.appendChild(remove);
+    announcements.appendChild(row);
+  });
+
+  messages.innerHTML = "";
+  data.messages.forEach((message, index) => {
+    const row = document.createElement("div");
+    row.className = "itemrow";
+    row.appendChild(document.createTextNode(message.name + ": " + message.msg + " "));
+    const remove = document.createElement("button");
+    remove.className = "delete";
+    remove.textContent = "حذف پیام";
+    remove.onclick = () => deleteChatMessage(index);
+    row.appendChild(remove);
+    messages.appendChild(row);
+  });
+
+  admins.innerHTML = "";
+  data.admins.forEach((admin, index) => {
+    const row = document.createElement("div");
+    row.className = "itemrow";
+    row.appendChild(document.createTextNode(admin + " "));
+    const remove = document.createElement("button");
+    remove.className = "delete";
+    remove.textContent = "حذف مدیر";
+    remove.onclick = () => deleteAdmin(index);
+    row.appendChild(remove);
+    admins.appendChild(row);
+  });
+}
+
+function saveLockPassword() {
+  const password = document.getElementById("sharedLockPassword").value.trim();
+  if (password.length < 4) return alert("رمز باید حداقل ۴ کاراکتر باشد");
   lockSettings.password = password;
-  localStorage.setItem("darknet_lock_settings",JSON.stringify(lockSettings));
-
+  localStorage.setItem("darknet_lock_settings", JSON.stringify(lockSettings));
   document.getElementById("sharedLockPassword").value = "";
   alert("رمز مشترک ذخیره شد");
 }
 
-async function saveLockSettings(){
-
+async function saveLockSettings() {
   const fb = window.darknetFirebase;
-
-  if(!fb.auth.currentUser ||
-     fb.auth.currentUser.uid !== "gM704z0xjhh8KFypHB9jtFXkpyk1"){
+  if (!fb || !fb.auth.currentUser || fb.auth.currentUser.uid !== OWNER_UID) {
     alert("ابتدا مالک باید وارد شود");
     return;
   }
@@ -621,63 +529,83 @@ async function saveLockSettings(){
   };
 
   try {
-    await fb.setDoc(
-      fb.doc(fb.db, "appSettings", "locks"),
-      settings,
-      {merge:true}
-    );
-
-    lockSettings = {...lockSettings, ...settings};
-    alert("تنظیمات در Firebase ذخیره شد ✅");
-
-  } catch(error) {
+    await fb.setDoc(fb.doc(fb.db, "appSettings", "locks"), settings, { merge: true });
+    lockSettings = { ...lockSettings, ...settings };
+    alert("تنظیمات در Firebase ذخیره شد");
+  } catch (error) {
     alert("خطا در ذخیره: " + error.message);
   }
 }
 
-async function loadLockSettings(){
-
+async function loadLockSettings() {
   const fb = window.darknetFirebase;
-
-  if(!fb) return;
-
+  if (!fb) return;
   try {
     const ref = fb.doc(fb.db, "appSettings", "locks");
     const result = await fb.getDoc(ref);
-
-    if(result.exists()){
-      lockSettings = {
-        ...lockSettings,
-        ...result.data()
-      };
+    if (result.exists()) {
+      lockSettings = { ...lockSettings, ...result.data() };
     }
-
-  } catch(error) {
+  } catch (error) {
     console.log("خطای دریافت تنظیمات:", error.message);
   }
 }
+
+async function firebaseOwnerLogin() {
+  const fb = window.darknetFirebase;
+  const emailInput = document.getElementById("ownerEmail");
+  const passwordInput = document.getElementById("ownerFirebasePassword");
+  const status = document.getElementById("ownerAuthStatus");
+
+  if (!fb) {
+    status.textContent = "Firebase هنوز بارگذاری نشده است؛ صفحه را تازه‌سازی کنید.";
+    return;
+  }
+
+  const email = emailInput.value.trim();
+  const password = passwordInput.value;
+  if (!email || !password) {
+    status.textContent = "ایمیل و رمز عبور را وارد کنید.";
+    return;
+  }
+
+  status.textContent = "در حال بررسی اطلاعات ورود...";
+  try {
+    const credential = await fb.signInWithEmailAndPassword(fb.auth, email, password);
+
+    if (credential.user.uid !== OWNER_UID) {
+      await fb.signOut(fb.auth);
+      status.textContent = "این حساب اجازه ورود به پنل مالک را ندارد.";
+      return;
+    }
+
+    passwordInput.value = "";
+    status.textContent = "ورود مالک موفق بود.";
+    await loadLockSettings();
+    openPage("ownerPanel");
+  } catch (error) {
+    console.error("Firebase sign-in error:", error);
+    status.textContent = "خطای ورود: " + (error.code || "unknown") + " — " + (error.message || "خطای نامشخص");
+  }
+}
+
+render();
 </script>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-
 import {
   getAuth,
-  createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   signOut
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-
 import {
   getFirestore,
-  collection,
-  addDoc,
-  onSnapshot,
-  serverTimestamp,
   doc,
   getDoc,
   setDoc
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
 const firebaseConfig = {
   apiKey: "AIzaSyAGr0Wbbv2EXqd10uK__PppW5BkOXTcmvY",
   authDomain: "darknet-666-f4a36.firebaseapp.com",
@@ -688,51 +616,30 @@ const firebaseConfig = {
   measurementId: "G-X2G5TY313J"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+try {
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
 
-window.darknetFirebase = {
-  auth,
-  db,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  signOut,
-  collection,
-  addDoc,
-  onSnapshot,
-  serverTimestamp,
-  doc,
-  getDoc,
-  setDoc
-};
+  window.darknetFirebase = {
+    auth,
+    db,
+    signInWithEmailAndPassword,
+    signOut,
+    doc,
+    getDoc,
+    setDoc
+  };
 
-if(window.loadLockSettings){
-  window.loadLockSettings();
+  document.getElementById("firebase-status").textContent = "اتصال Firebase برقرار شد.";
+  await window.loadLockSettings?.();
+} catch (error) {
+  console.error("Firebase initialization error:", error);
+  document.getElementById("firebase-status").textContent =
+    "خطای اتصال Firebase: " + (error.message || "نامشخص");
 }
-
-console.log("DARKNET-666 Firebase Connected");
-
 </script>
-<div id="firebase-status" style="
-background:#111;color:#00ff88;
-padding:12px;margin:10px;
-border:1px solid #00ff88;
-border-radius:8px;text-align:center;">
-در حال بررسی اتصال Firebase...
-</div>
 
-<script>
-window.addEventListener("load", () => {
-  const status = document.getElementById("firebase-status");
-
-  if (window.darknetFirebase) {
-    status.textContent = "اتصال Firebase برقرار است ✅";
-  } else {
-    status.textContent = "Firebase متصل نیست ❌";
-  }
-});
-</script>
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
@@ -740,86 +647,6 @@ if ("serviceWorker" in navigator) {
       .then(() => console.log("DARKNET-666 Service Worker فعال شد"))
       .catch(error => console.log("Service Worker Error:", error));
   });
-}
-</script>
-  <script>
-async function firebaseOwnerLogin() {
-  const fb = window.darknetFirebase;
-
-  const email = document.getElementById("ownerEmail").value.trim();
-  const password = document.getElementById("ownerFirebasePassword").value;
-  const status = document.getElementById("ownerAuthStatus");
-
-  if (!fb) {
-    status.textContent = "Firebase متصل نیست";
-    return;
-  }
-
-  try {
-    await fb.signInWithEmailAndPassword(
-      fb.auth,
-      email,
-      password
-    );
-
-    status.textContent = "ورود موفقیت‌آمیز بود";
-  } catch (error) {
- status.textContent = "خطای ورود: " + error.code + " | " + error.message;
-  }
-}
-<script>
-async function firebaseOwnerLogin() {
-  const fb = window.darknetFirebase;
-
-  const email = document.getElementById("ownerEmail").value.trim();
-  const password = document.getElementById("ownerFirebasePassword").value;
-  const status = document.getElementById("ownerAuthStatus");
-
-  if (!fb) {
-    status.textContent = "Firebase متصل نیست";
-    return;
-  }
-
-  if (!email || !password) {
-    status.textContent = "ایمیل و رمز را وارد کنید";
-    return;
-  }
-
-  try {
-    const result = await fb.signInWithEmailAndPassword(
-      fb.auth,
-      email,
-      password
-    );
-
-    if (result.user.uid !== "gM704z0xjhh8KFypHB9jtFXkpyk1") {
-      await fb.signOut(fb.auth);
-      status.textContent = "این حساب اجازه ورود ندارد";
-      return;
-    }
-
-    status.textContent = "ورود مالک موفق بود";
-    document.getElementById("ownerFirebasePassword").value = "";
-
-    openPage("ownerPanel");
-
-  } catch (error) {
-    status.textContent = "ورود ناموفق بود: " + error.message;
-  }
-}
-    if (result.user.uid !== "gM704z0xjhh8KFypHB9jtFXkpyk1") {
-      await fb.signOut(fb.auth);
-      status.textContent = "این حساب اجازه ورود به پنل مالک را ندارد";
-      return;
-    }
-
-    status.textContent = "ورود مالک موفق بود";
-    document.getElementById("ownerFirebasePassword").value = "";
-    openPage("ownerPanel");
-
-  } catch (error) {
-    status.textContent = "خطای ورود: " + error.code + " | " + error.message;
-  }
 }
 </script>
 </body>
