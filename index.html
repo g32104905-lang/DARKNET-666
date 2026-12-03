@@ -113,10 +113,25 @@ footer{text-align:center;color:#567462;padding:25px;font-size:11px}
 
 <div class="page" id="ownerLogin">
 <div class="card">
-<h3>👑 OWNER LOGIN</h3>
-<p>ورود مخصوص مالک برنامه</p>
-<input type="password" id="ownerPassword" placeholder="رمز مدیریت">
-<button onclick="loginOwner()">ورود به پنل</button>
+<h3>🔐 ورود مالک با Firebase</h3>
+
+<input
+  id="ownerEmail"
+  type="email"
+  placeholder="ایمیل مالک را وارد کنید"
+  autocomplete="username">
+
+<input
+  id="ownerFirebasePassword"
+  type="password"
+  placeholder="رمز عبور مالک را وارد کنید"
+  autocomplete="current-password">
+<button onclick="firebaseOwnerLogin()">
+ورود امن مالک
+</button>
+
+<p id="ownerAuthStatus"></p>
+
 <p class="small">این نسخه آزمایشی است؛ احراز هویت واقعی باید سمت سرور انجام شود.</p>
 <button class="back" onclick="goHome()">بازگشت</button>
 </div>
