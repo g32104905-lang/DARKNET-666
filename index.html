@@ -286,7 +286,19 @@ function checkLock(section){
 }
 
 function openPage(id){
+  if (id === "ownerPanel") {
+    const fb = window.darknetFirebase;
 
+    if (
+      !fb ||
+      !fb.auth.currentUser ||
+      fb.auth.currentUser.uid !== "gM704z0xjhh8KFypHB9jtFXkpyk1"
+    ) {
+      alert("دسترسی فقط برای مالک مجاز است");
+      return;
+    }
+  }
+  
   const lockMap = {
     tools: "tools",
     chat: "chat",
@@ -763,5 +775,38 @@ async function firebaseOwnerLogin() {
   }
 }
 </script>
+  async function firebaseOwnerLogin() {
+  const fb = window.darknetFirebase;
+
+  const email = document.getElementById("ownerEmail").value.trim();
+  const password = document.getElementById("ownerFirebasePassword").value;
+  const status = document.getElementById("ownerAuthStatus");
+
+  if (!fb) {
+    status.textContent = "Firebase متصل نیست";
+    return;
+  }
+
+  try {
+    const result = await fb.signInWithEmailAndPassword(
+      fb.auth,
+      email,
+      password
+    );
+
+    if (result.user.uid !== "gM704z0xjhh8KFypHB9jtFXkpyk1") {
+      await fb.signOut(fb.auth);
+      status.textContent = "این حساب اجازه ورود به پنل مالک را ندارد";
+      return;
+    }
+
+    status.textContent = "ورود مالک موفق بود";
+    document.getElementById("ownerFirebasePassword").value = "";
+    openPage("ownerPanel");
+
+  } catch (error) {
+    status.textContent = "ورود ناموفق بود؛ ایمیل یا رمز را بررسی کن";
+  }
+
 </body>
 </html>
