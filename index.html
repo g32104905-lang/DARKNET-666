@@ -764,7 +764,7 @@ async function firebaseOwnerLogin() {
 
     status.textContent = "ورود موفقیت‌آمیز بود";
   } catch (error) {
-    status.textContent = "ایمیل یا رمز اشتباه است";
+ status.textContent = "خطای ورود: " + error.code + " | " + error.message;
   }
 }
 <script>
