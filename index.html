@@ -572,6 +572,7 @@ async function firebaseOwnerLogin() {
   status.textContent = "در حال بررسی اطلاعات ورود...";
   try {
     const credential = await fb.signInWithEmailAndPassword(fb.auth, email, password);
+const OWNER_UID = "YRqY6XTZQBR1pATOQ9g1TtR10SQ2";
 
     if (credential.user.uid !== OWNER_UID) {
       await fb.signOut(fb.auth);
