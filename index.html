@@ -819,7 +819,7 @@ async function firebaseOwnerLogin() {
     openPage("ownerPanel");
 
   } catch (error) {
-    status.textContent = "ورود ناموفق بود؛ ایمیل یا رمز را بررسی کن";
+   status.textContent = "خطای ورود: " + error.code + " | " + error.message;
   }
 
 </body>
