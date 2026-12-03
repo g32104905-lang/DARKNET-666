@@ -180,7 +180,7 @@
 <script>
 "use strict";
 
-const OWNER_UID = "gM704z0xjhh8KFypHB9jtFXkpyk1";
+const OWNER_UID = "YRqY6XTZQBR1pATOQ9g1TtR10SQ2";
 
 let data = {
   learn: [
@@ -572,7 +572,6 @@ async function firebaseOwnerLogin() {
   status.textContent = "در حال بررسی اطلاعات ورود...";
   try {
     const credential = await fb.signInWithEmailAndPassword(fb.auth, email, password);
-const OWNER_UID = "YRqY6XTZQBR1pATOQ9g1TtR10SQ2";
 
     if (credential.user.uid !== OWNER_UID) {
       await fb.signOut(fb.auth);
