@@ -128,14 +128,17 @@ footer{text-align:center;color:#567462;padding:25px;font-size:11px}
 <hr>
 <h3>🔐 ورود مالک با Firebase</h3>
 
-<input id="ownerEmail"
-type="email"
-placeholder="apwrbayram@gmail.com">
+<input
+  id="ownerEmail"
+  type="email"
+  placeholder="ایمیل مالک را وارد کنید"
+  autocomplete="username">
 
-<input id="ownerFirebasePassword"
-type="password"
-placeholder="رمزجدید  Firebase">
-
+<input
+  id="ownerFirebasePassword"
+  type="password"
+  placeholder="رمز عبور مالک را وارد کنید"
+  autocomplete="current-password">
 <button onclick="firebaseOwnerLogin()">
 ورود امن مالک
 </button>
@@ -231,7 +234,7 @@ placeholder="متن اطلاعیه را بنویس"></textarea>
 <footer>DARKNET 666 © 2026<br>OWNER: ADMINISTRATOR</footer>
 
 <script>
-const OWNER_PASSWORD="666666";
+
 
 let data={
 learn:[
@@ -328,13 +331,9 @@ window.scrollTo(0,0);
 }
 
 function loginOwner(){
-if(document.getElementById("ownerPassword").value===OWNER_PASSWORD){
-document.getElementById("ownerPassword").value="";
-openPage("ownerPanel");
-}else{
-alert("رمز عبور اشتباه است");
+  alert("برای ورود، از ورود امن Firebase استفاده کنید");
 }
-}
+
 
 function logoutOwner(){
 goHome();
